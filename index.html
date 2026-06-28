@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10b981">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Aplikasi Karantina Barang Produksi - Digital QC Reporting System">
+  
+  <title>Karantina Barang</title>
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2310b981' rx='20' width='100' height='100'/><text x='50' y='68' text-anchor='middle' font-size='50' fill='white'>K</text></svg>">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- App Container -->
+  <div id="app" class="app">
+    
+    <!-- Header -->
+    <header class="header" id="header">
+      <div class="header-content">
+        <div class="header-left">
+          <button class="btn-icon btn-back hidden" id="btnBack" aria-label="Kembali">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <h1 class="header-title" id="pageTitle">Karantina Barang</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn-icon" id="btnTheme" aria-label="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="icon-moon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main" id="mainContent">
+      
+      <!-- Loading State -->
+      <div class="loading-screen hidden" id="loadingScreen">
+        <div class="spinner"></div>
+        <p>Memuat...</p>
+      </div>
+
+      <!-- Login Page -->
+      <section class="page page-auth" id="loginPage">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <div class="logo-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="12" fill="var(--accent)"/>
+                <path d="M24 14L14 34h20L24 14z" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="24" cy="26" r="2" fill="white"/>
+              </svg>
+            </div>
+            <h2 class="auth-title">Karantina Barang</h2>
+            <p class="auth-subtitle">Sistem Pelaporan Karantina Produksi</p>
+          </div>
+          <button class="btn btn-primary btn-google" id="btnGoogleLogin">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            <span>Masuk dengan Google</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Register Page -->
+      <section class="page page-auth hidden" id="registerPage">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h2>Daftar Akun Baru</h2>
+            <p>Email kamu belum terdaftar. Lengkapi data berikut.</p>
+          </div>
+          <form class="form" id="registerForm">
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <input type="email" id="regEmail" class="input" readonly>
+            </div>
+            <div class="form-group">
+              <label for="regNama">Nama Lengkap</label>
+              <input type="text" id="regNama" class="input" required placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="form-group">
+              <label for="regJabatan">Jabatan</label>
+              <select id="regJabatan" class="input" required>
+                <option value="">Pilih Jabatan</option>
+                <option value="Admin">Admin</option>
+                <option value="SPV">SPV (Supervisor)</option>
+                <option value="QC">QC (Quality Control)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Daftar Sekarang
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Dashboard Page -->
+      <section class="page hidden" id="dashboardPage">
+        <div class="dashboard-content">
+          
+          <!-- Summary Cards -->
+          <div class="summary-grid" id="summaryGrid">
+            <div class="summary-card" data-status="pending">
+              <div class="summary-icon summary-icon-warning">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+              </div>
+              <div class="summary-info">
+                <span class="summary-value" id="countPending">0</span>
+                <span class="summary-label">Pending</span>
+              </div>
+            </div>
+            <div class="summary-card" data-status="inProgress">
+              <div class="summary-icon summary-icon-info">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div class="summary-info">
+                <span class="summary-value" id="countInProgress">0</span>
+                <span class="summary-label">Diproses</span>
+              </div>
+            </div>
+            <div class="summary-card" data-status="approved">
+              <div class="summary-icon summary-icon-success">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <div class="summary-info">
+                <span class="summary-value" id="countApproved">0</span>
+                <span class="summary-label">Disetujui</span>
+              </div>
+            </div>
+            <div class="summary-card" data-status="rejected">
+              <div class="summary-icon summary-icon-danger">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+                </svg>
+              </div>
+              <div class="summary-info">
+                <span class="summary-value" id="countRejected">0</span>
+                <span class="summary-label">Ditolak</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">Semua</button>
+            <button class="filter-tab" data-filter="Pending">Pending</button>
+            <button class="filter-tab" data-filter="In Progress">Diproses</button>
+            <button class="filter-tab" data-filter="Approved">Disetujui</button>
+            <button class="filter-tab" data-filter="Rejected">Ditolak</button>
+          </div>
+
+          <!-- Recent List -->
+          <div class="recent-section">
+            <h2 class="section-title">Daftar Karantina</h2>
+            <div class="karantina-list" id="karantinaList">
+              <!-- Items will be rendered here -->
+            </div>
+            <div class="empty-state hidden" id="emptyState">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
+              <p>Belum ada data karantina</p>
+              <span>Klik tombol + untuk membuat laporan baru</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Page -->
+      <section class="page hidden" id="formPage">
+        <div class="form-container">
+          <form class="form" id="karantinaForm">
+            <div class="form-group">
+              <label for="namaProduk">Nama Produk</label>
+              <input type="text" id="namaProduk" class="input" required placeholder="Ketik atau pilih dari history" autocomplete="off">
+              <div class="autocomplete-list hidden" id="autocompleteProduk"></div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tglPembuatan">Tanggal Pembuatan</label>
+                <input type="date" id="tglPembuatan" class="input" required>
+              </div>
+              <div class="form-group">
+                <label for="expired">Expired Date</label>
+                <input type="date" id="expired" class="input">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="batch">Nomor Batch</label>
+                <input type="text" id="batch" class="input" required placeholder="Contoh: BTH-2026-001" autocomplete="off">
+                <div class="autocomplete-list hidden" id="autocompleteBatch"></div>
+              </div>
+              <div class="form-group">
+                <label for="noMesin">Nomor Mesin</label>
+                <input type="text" id="noMesin" class="input" required placeholder="Contoh: M-01" autocomplete="off">
+                <div class="autocomplete-list hidden" id="autocompleteMesin"></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="jumlah">Jumlah</label>
+                <input type="number" id="jumlah" class="input" required min="1" placeholder="0">
+              </div>
+              <div class="form-group">
+                <label for="satuan">Satuan</label>
+                <select id="satuan" class="input" required>
+                  <option value="">Pilih</option>
+                  <option value="Kg">Kg</option>
+                  <option value="Pcs">Pcs</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="catatan">Catatan (Opsional)</label>
+              <textarea id="catatan" class="input textarea" rows="3" placeholder="Tambahkan catatan jika diperlukan"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="btnCancelForm">Batal</button>
+              <button type="submit" class="btn btn-primary" id="btnSubmit">
+                <span class="btn-text">Kirim Laporan</span>
+                <span class="btn-loading hidden">
+                  <span class="spinner-small"></span>
+                  Mengirim...
+                </span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Detail Page -->
+      <section class="page hidden" id="detailPage">
+        <div class="detail-container">
+          
+          <!-- Detail Header -->
+          <div class="detail-header">
+            <div class="detail-id">
+              <span class="badge" id="detailStatus">-</span>
+              <span class="detail-id-text" id="detailId">-</span>
+            </div>
+            <div class="detail-time" id="detailTime">-</div>
+          </div>
+
+          <!-- Detail Info -->
+          <div class="detail-card">
+            <h3 class="detail-card-title">Informasi Produk</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Nama Produk</span>
+                <span class="detail-value" id="detailNamaProduk">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Batch</span>
+                <span class="detail-value" id="detailBatch">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Mesin</span>
+                <span class="detail-value" id="detailMesin">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Jumlah</span>
+                <span class="detail-value" id="detailJumlah">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Tgl Pembuatan</span>
+                <span class="detail-value" id="detailTglBuat">-</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Expired</span>
+                <span class="detail-value" id="detailExpired">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- QC Decision (for QC role) -->
+          <div class="detail-card" id="qcDecisionCard">
+            <h3 class="detail-card-title">Keputusan QC</h3>
+            <div class="qc-form" id="qcForm">
+              <div class="form-group">
+                <label for="qcStatus">Status</label>
+                <select id="qcStatus" class="input">
+                  <option value="">Pilih Status</option>
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">Sedang Diproses</option>
+                  <option value="Approved">Disetujui</option>
+                  <option value="Rejected">Ditolak</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="qcKeputusan">Tindakan</label>
+                <select id="qcKeputusan" class="input">
+                  <option value="">Pilih Tindakan</option>
+                  <option value="Diproses Sortir">Diproses Sortir</option>
+                  <option value="Dimusnahkan">Dimusnahkan</option>
+                  <option value="Ditambahkan">Ditambahkan</option>
+                  <option value="Diproses Ulang (Rework)">Diproses Ulang (Rework)</option>
+                  <option value="Opsi Lainnya">Opsi Lainnya</option>
+                </select>
+              </div>
+              <div class="form-group" id="keputusanLainGroup">
+                <label for="qcKeputusanLain">Keterangan Tindakan</label>
+                <input type="text" id="qcKeputusanLain" class="input" placeholder="Ketik keputusan khusus">
+              </div>
+              <div class="form-group">
+                <label for="qcCatatan">Catatan QC</label>
+                <textarea id="qcCatatan" class="input textarea" rows="3" placeholder="Catatan atau alasan keputusan"></textarea>
+              </div>
+              <button type="button" class="btn btn-primary btn-full" id="btnUpdateQC">
+                Simpan Keputusan
+              </button>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="detail-card">
+            <h3 class="detail-card-title">Timeline</h3>
+            <div class="timeline" id="detailTimeline">
+              <div class="timeline-item">
+                <div class="timeline-icon timeline-icon-success">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                </div>
+                <div class="timeline-content">
+                  <span class="timeline-title">Laporan Dibuat</span>
+                  <span class="timeline-time" id="timeLapor">-</span>
+                </div>
+              </div>
+              <div class="timeline-item" id="timelineReview">
+                <div class="timeline-icon timeline-icon-info">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div class="timeline-content">
+                  <span class="timeline-title">QC Mulai Review</span>
+                  <span class="timeline-time" id="timeReview">-</span>
+                </div>
+              </div>
+              <div class="timeline-item" id="timelineSelesai">
+                <div class="timeline-icon timeline-icon-accent">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/>
+                  </svg>
+                </div>
+                <div class="timeline-content">
+                  <span class="timeline-title">Keputusan Final</span>
+                  <span class="timeline-time" id="timeSelesai">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="detail-actions" id="detailActions">
+            <button class="btn btn-primary btn-full" id="btnShareWA">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              <span>Bagikan via WhatsApp</span>
+            </button>
+          </div>
+
+          <!-- Audit Info -->
+          <div class="detail-card audit-card" id="auditCard">
+            <div class="audit-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Segel Digital</span>
+            </div>
+            <code class="audit-hash" id="auditHash">-</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Page -->
+      <section class="page hidden" id="settingsPage">
+        <div class="settings-container">
+          <div class="user-card" id="userCard">
+            <div class="user-avatar" id="userAvatar">-</div>
+            <div class="user-info">
+              <span class="user-name" id="userName">-</span>
+              <span class="user-email" id="userEmail">-</span>
+              <span class="user-role badge" id="userRole">-</span>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h3 class="settings-group-title">Pengaturan WA</h3>
+            <div class="settings-item">
+              <label for="waNumber">Nomor WA Target</label>
+              <input type="text" id="waNumber" class="input" placeholder="6281234567890">
+              <span class="settings-hint">Contoh: 6281234567890 (dengan kode negara)</span>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h3 class="settings-group-title">Tentang</h3>
+            <div class="settings-item settings-about">
+              <p>Aplikasi Karantina Barang Produksi v1.0</p>
+              <p>Sistem pelaporan dan pelacakan produk bermasalah di lantai produksi.</p>
+            </div>
+          </div>
+
+          <button class="btn btn-danger btn-full" id="btnLogout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-page="dashboard">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="form" id="navForm">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>Laporan</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Pengaturan</span>
+      </button>
+    </nav>
+
+    <!-- FAB (Floating Action Button) -->
+    <button class="fab" id="fabAdd" aria-label="Buat Laporan Baru">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+    </button>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal -->
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <div class="modal" id="modal">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modalTitle">-</h3>
+          <button class="btn-icon" id="modalClose" aria-label="Tutup">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Modal content -->
+        </div>
+        <div class="modal-footer" id="modalFooter">
+          <!-- Modal actions -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
